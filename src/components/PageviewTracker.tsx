@@ -13,9 +13,7 @@ let landed = false;
 export function PageviewTracker() {
   const pathname = useRouterState({
     select: (s) =>
-      s.matches.some((match) => match.status === "notFound" || match._notFound)
-        ? null
-        : s.location.pathname,
+      s.matches.some((match) => match.status === "notFound") ? null : s.location.pathname,
   });
 
   useEffect(() => {
