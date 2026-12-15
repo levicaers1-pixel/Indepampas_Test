@@ -50,7 +50,7 @@ export function NewEpisodes() {
                     {ep.season}
                   </p>
                   <p className="font-rb-serif font-light text-[2.8rem] text-[var(--rb-ink-2)] leading-none">
-                    {ep.number?.toLowerCase().includes("special") || ep.number === "18" ? "special" : ep.number}
+                    {ep.number?.toLowerCase().includes("special") ? "special" : ep.number}
                   </p>
                 </div>
                 <div>

@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 
 type EpisodeLink = { title: string; slug: string };
 
-const isNumbered = (number: string) => /^\d+$/.test(number) && number !== "18";
+const isNumbered = (number: string) => /^\d+$/.test(number);
 
 export const Route = createFileRoute("/afleveringen/$slug")({
   loader: async ({ params }) => {

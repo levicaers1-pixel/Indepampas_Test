@@ -26,7 +26,7 @@ const HOST_COLOR: Record<string, string> = {
 /** "15" for numbered episodes, a short word for specials. */
 function episodeLabel(ep: Pick<Episode, "number">) {
   const n = ep.number ?? "";
-  return n.toLowerCase().includes("special") || n === "18" ? "special" : n;
+  return n.toLowerCase().includes("special") ? "special" : n;
 }
 
 function fmtScore(n: number) {
