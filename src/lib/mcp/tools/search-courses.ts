@@ -1,6 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
-import { supabaseAnon } from "../supabase";
+import { supabaseForUser } from "../supabase";
 
 export default defineTool({
   name: "search_courses",
@@ -17,8 +17,8 @@ export default defineTool({
     limit: z.number().int().min(1).max(100).optional().describe("Max results (default 20)."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ query, country, region, type, max_greenfee, rated_only, limit }) => {
-    const supabase = supabaseAnon();
+  handler: async ({ query, country, region, type, max_greenfee, rated_only, limit }, ctx) => {
+    const supabase = supabaseForUser(ctx);
     let q = supabase
       .from("courses")
       .select("id,name,country,region,type,greenfee,holes,website,episode_url,ratings(host,host_score)")

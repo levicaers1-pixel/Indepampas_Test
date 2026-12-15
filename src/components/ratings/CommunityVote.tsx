@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import type { CourseWithRatings } from "@/data/courses-db";
 import { useCourseVotes } from "@/lib/useCourseVotes";
+import { communityVoteAverage } from "@/lib/communityVotes";
 
 export function CommunityVote({ course }: { course: CourseWithRatings }) {
-  const { loading, error: loadError, scores, myVote, vote } = useCourseVotes(course.id);
+  const { loading, error: loadError, summary, myVote, vote } = useCourseVotes(course.id);
   const [value, setValue] = useState(75);
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -13,8 +14,8 @@ export function CommunityVote({ course }: { course: CourseWithRatings }) {
     if (myVote != null) setValue(myVote);
   }, [myVote]);
 
-  const communityAvg =
-    scores.length > 0 ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
+  const communityAvg = communityVoteAverage(summary);
+  const voteCount = summary?.vote_count ?? 0;
 
   async function submit() {
     setSaving(true);
@@ -59,8 +60,7 @@ export function CommunityVote({ course }: { course: CourseWithRatings }) {
             <span className="text-base text-[var(--rb-muted)]">/100</span>
           </p>
           <p className="font-rb-sans text-[0.75rem] text-[var(--rb-muted)] mt-1">
-            {scores.length} stem{scores.length === 1 ? "" : "men"} · hosts wegen 10× in de
-            Pampas-score
+            {voteCount} stem{voteCount === 1 ? "" : "men"} · hosts wegen 10× in de Pampas-score
           </p>
         </div>
       </div>

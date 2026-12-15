@@ -18,9 +18,9 @@ function splitName(name: string): [string, string] {
 
 /** Hero of a course page: outline title, giant score on a ruler, one tile per host. */
 export function CourseHero({ course }: { course: CourseWithRatings }) {
-  const { scores: communityScores } = useCourseVotes(course.id);
+  const { summary: communitySummary } = useCourseVotes(course.id);
   const hostScores = course.ratings.map((r) => Number(r.host_score));
-  const score = weightedCommunityScore(hostScores, communityScores) ?? course.pampasScore;
+  const score = weightedCommunityScore(hostScores, communitySummary) ?? course.pampasScore;
   const [head, tail] = splitName(course.name);
   const cover = course.photos[0]?.image_url;
   const location = [course.region, course.country].filter(Boolean).join(" · ");

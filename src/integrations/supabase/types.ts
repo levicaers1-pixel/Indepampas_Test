@@ -678,6 +678,14 @@ export type Database = {
         }
         Returns: undefined
       }
+      get_community_vote_totals: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          course_id: string
+          score_total: number
+          vote_count: number
+        }[]
+      }
       get_dog_status: {
         Args: Record<PropertyKey, never>
         Returns: {

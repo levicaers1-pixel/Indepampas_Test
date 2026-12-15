@@ -36,6 +36,13 @@
       "when": 1793711899943,
       "tag": "0004_site_stats_analytics",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797334611818,
+      "tag": "0005_restrict_selected_data_and_sponsor_access",
+      "breakpoints": true
     }
   ]
 }

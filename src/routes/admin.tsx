@@ -86,14 +86,14 @@ function AdminPage() {
       if (cancelled) return;
       setUser(verifiedUser);
       setChecking(false);
-      if (!verifiedUser) navigate({ to: "/admin/login", replace: true });
+      if (!verifiedUser) navigate({ to: "/admin/login", search: { next: "/admin" }, replace: true });
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!session?.user) {
         setUser(null);
         setChecking(false);
-        navigate({ to: "/admin/login", replace: true });
+        navigate({ to: "/admin/login", search: { next: "/admin" }, replace: true });
       }
     });
 

@@ -7,11 +7,10 @@ const STORAGE_KEY = "pampas_voter_id";
 export const HOST_WEIGHT = 10;
 export const COMMUNITY_WEIGHT = 1;
 
-export type CommunityVote = {
-  id: string;
+export type CommunityVoteSummary = {
   course_id: string;
-  voter_id: string;
-  score: number;
+  vote_count: number;
+  score_total: number;
 };
 
 export function getVoterId(): string | null {
@@ -24,13 +23,8 @@ export function getVoterId(): string | null {
   return id;
 }
 
-export async function fetchCourseVotes(courseId: string): Promise<CommunityVote[]> {
-  const { data, error } = await supabase
-    .from("community_votes")
-    .select("id,course_id,score")
-    .eq("course_id", courseId);
-  if (error) throw new Error(error.message);
-  return (data ?? []).map((r) => ({ ...r, voter_id: "" }));
+export function communityVoteAverage(summary: CommunityVoteSummary | null): number | null {
+  return summary && summary.vote_count > 0 ? summary.score_total / summary.vote_count : null;
 }
 
 export async function castVote(courseId: string, voterId: string, score: number) {
@@ -49,19 +43,19 @@ export async function fetchMyVotes(voterId: string): Promise<Map<string, number>
   return map;
 }
 
-
 /**
- * Gewogen gemiddelde over host-ratings + community-stemmen.
+ * Gewogen gemiddelde over host-ratings + geaggregeerde community-stemmen.
  * (SUM(host)*10 + SUM(community)*1) / (COUNT(host)*10 + COUNT(community)*1)
  */
 export function weightedCommunityScore(
   hostScores: number[],
-  communityScores: number[],
+  community: CommunityVoteSummary | null,
 ): number | null {
   const num =
-    hostScores.reduce((s, v) => s + v, 0) * HOST_WEIGHT +
-    communityScores.reduce((s, v) => s + v, 0) * COMMUNITY_WEIGHT;
-  const den = hostScores.length * HOST_WEIGHT + communityScores.length * COMMUNITY_WEIGHT;
+    hostScores.reduce((sum, value) => sum + value, 0) * HOST_WEIGHT +
+    (community?.score_total ?? 0) * COMMUNITY_WEIGHT;
+  const den =
+    hostScores.length * HOST_WEIGHT + (community?.vote_count ?? 0) * COMMUNITY_WEIGHT;
   if (den === 0) return null;
   return Math.round((num / den) * 10) / 10;
 }

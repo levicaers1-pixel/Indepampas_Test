@@ -1,6 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
-import { supabaseAnon } from "../supabase";
+import { supabaseForUser } from "../supabase";
 
 export default defineTool({
   name: "get_course_rating",
@@ -11,8 +11,8 @@ export default defineTool({
     course: z.string().trim().min(2).describe("Course name (or part of it), e.g. 'Royal Antwerp'."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ course }) => {
-    const supabase = supabaseAnon();
+  handler: async ({ course }, ctx) => {
+    const supabase = supabaseForUser(ctx);
     const { data, error } = await supabase
       .from("courses")
       .select(
@@ -38,14 +38,16 @@ export default defineTool({
 
     const c = rows[0] as { id: string; name: string; ratings: { host_score: number }[] | null };
 
-    const { data: votes } = await supabase
-      .from("community_votes")
-      .select("score")
-      .eq("course_id", c.id);
+    const { data: totals, error: votesError } = await supabase
+      .rpc("get_community_vote_totals")
+      .eq("course_id", c.id)
+      .maybeSingle();
+    if (votesError) return { content: [{ type: "text", text: votesError.message }], isError: true };
 
-    const voteScores = (votes ?? []).map((v) => Number((v as { score: number }).score));
-    const communityAvg = voteScores.length
-      ? Math.round((voteScores.reduce((a, b) => a + b, 0) / voteScores.length) * 10) / 10
+    const voteTotals = totals as { vote_count: number; score_total: number } | null;
+    const voteCount = Number(voteTotals?.vote_count ?? 0);
+    const communityAvg = voteCount
+      ? Math.round((Number(voteTotals?.score_total ?? 0) / voteCount) * 10) / 10
       : null;
     const hostScores = (c.ratings ?? []).map((r) => Number(r.host_score));
     const hostAvg = hostScores.length
@@ -56,7 +58,7 @@ export default defineTool({
       ...c,
       host_score_avg: hostAvg,
       community_score_avg: communityAvg,
-      community_vote_count: voteScores.length,
+      community_vote_count: voteCount,
     };
 
     return {

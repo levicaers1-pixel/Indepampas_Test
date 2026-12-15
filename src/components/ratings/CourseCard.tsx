@@ -232,7 +232,7 @@ export function CourseCard({
   // On a course's own page (autoOpen) the name is the page's h1; in lists it stays an h3.
   const TitleTag: "h1" | "h3" = autoOpen && !isPage ? "h1" : "h3";
 
-  const { scores: communityScores, myVote, vote } = useCourseVotes(course.id);
+  const { summary: communitySummary, myVote, vote } = useCourseVotes(course.id);
   const [voteOpen, setVoteOpen] = useState(false);
   const [voteSaving, setVoteSaving] = useState(false);
   const [voteError, setVoteError] = useState<string | null>(null);
@@ -253,7 +253,7 @@ export function CourseCard({
 
   const hostScores = course.ratings.map((r) => Number(r.host_score));
   const combinedScore =
-    weightedCommunityScore(hostScores, communityScores) ?? course.pampasScore;
+    weightedCommunityScore(hostScores, communitySummary) ?? course.pampasScore;
 
 
   const ratedHosts = new Set(course.ratings.map((r) => r.host));
@@ -278,8 +278,10 @@ export function CourseCard({
         return <HostDot key={h} host={h} rated={ratedHosts.has(h)} score={r?.host_score} />;
       })}
       <CommunityDot
-        avg={communityScores.length > 0 ? communityScores.reduce((a, b) => a + b, 0) / communityScores.length : null}
-        count={communityScores.length}
+        avg={communitySummary && communitySummary.vote_count > 0
+          ? communitySummary.score_total / communitySummary.vote_count
+          : null}
+        count={communitySummary?.vote_count ?? 0}
       />
       <DogChip courseId={course.id} onOpen={() => setDogOpen(true)} />
       <span

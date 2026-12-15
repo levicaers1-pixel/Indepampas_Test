@@ -1,6 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
-import { supabaseAnon } from "../supabase";
+import { supabaseForUser } from "../supabase";
 
 export default defineTool({
   name: "list_episodes",
@@ -12,8 +12,8 @@ export default defineTool({
     limit: z.number().int().min(1).max(50).optional().describe("Max episodes to return (default 10)."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ query, limit }) => {
-    const supabase = supabaseAnon();
+  handler: async ({ query, limit }, ctx) => {
+    const supabase = supabaseForUser(ctx);
     let q = supabase
       .from("episodes")
       .select("spotify_id,number,season,title,description,date,duration,topics,release_date")

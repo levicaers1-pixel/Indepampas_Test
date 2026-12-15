@@ -1,16 +1,20 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { getVerifiedAdminUser } from "@/lib/adminAuth";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
 
 export const Route = createFileRoute("/admin/login")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    next: typeof search["next"] === "string" ? oauthReturnPath(search["next"]) : "/admin",
+  }),
   component: AdminLoginPage,
 });
 
 type Mode = "signin" | "forgot";
 
 function AdminLoginPage() {
-  const navigate = useNavigate();
+  const { next } = Route.useSearch();
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -20,9 +24,9 @@ function AdminLoginPage() {
 
   useEffect(() => {
     getVerifiedAdminUser().then((user) => {
-      if (user) navigate({ to: "/admin", replace: true });
+      if (user) window.location.replace(next);
     });
-  }, [navigate]);
+  }, [next]);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -43,7 +47,7 @@ function AdminLoginPage() {
         setError("Deze gebruiker heeft geen adminrechten.");
         return;
       }
-      navigate({ to: "/admin", replace: true });
+      window.location.assign(next);
       return;
     }
 
