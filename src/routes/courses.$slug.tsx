@@ -6,6 +6,7 @@ import { CourseCard } from "@/components/ratings/CourseCard";
 import { buildSlugMap, findCourseBySlug } from "@/lib/courseSlug";
 import { courseSeoTitle } from "@/lib/seoTitle";
 import { SITE_URL } from "@/lib/site";
+import { COURSE_OG } from "@/data/og-courses.generated";
 
 type CourseLink = { name: string; slug: string; pampasScore: number | null };
 
@@ -141,6 +142,12 @@ export const Route = createFileRoute("/courses/$slug")({
     const cover = c.photos[0]?.image_url;
     if (cover) jsonLd.image = c.photos.map((p) => p.image_url);
 
+    // Share card (scripts/generate-course-og.mjs) for rated courses; else the cover photo;
+    // else the site-wide default from the root route. The version busts social-network caches.
+    const cardVersion = COURSE_OG[params.slug];
+    const shareImage = cardVersion ? `${SITE_URL}/og/courses/${params.slug}.png?v=${cardVersion}` : cover;
+    const shareAlt = `${c.name}: PAMPAS-score en beoordeling door Lars, Levi & Niels`;
+
     return {
       meta: [
         { title },
@@ -152,14 +159,21 @@ export const Route = createFileRoute("/courses/$slug")({
         { property: "og:url", content: url },
         { property: "og:site_name", content: "PAMPAS Podcast" },
         { property: "og:locale", content: "nl_BE" },
-        ...(cover ? [{ property: "og:image", content: cover }] : []),
+        ...(shareImage ? [{ property: "og:image", content: shareImage }] : []),
+        ...(cardVersion
+          ? [
+              { property: "og:image:width", content: "1200" },
+              { property: "og:image:height", content: "630" },
+              { property: "og:image:alt", content: shareAlt },
+            ]
+          : []),
         { property: "article:section", content: "Golf reviews" },
         ...(publishedTime ? [{ property: "article:published_time", content: publishedTime }] : []),
         ...(modifiedTime ? [{ property: "article:modified_time", content: modifiedTime }] : []),
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: desc },
-        ...(cover ? [{ name: "twitter:image", content: cover }] : []),
+        ...(shareImage ? [{ name: "twitter:image", content: shareImage }] : []),
         { name: "twitter:url", content: url },
       ],
       links: [{ rel: "canonical", href: url }],
