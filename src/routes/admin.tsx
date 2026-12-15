@@ -465,16 +465,27 @@ function RatingsTab() {
 function RatingDrawer({ course, host, initial, onClose, onSaved }: {
   course: Course; host: HostName; initial: Rating | null; onClose: () => void; onSaved: () => void;
 }) {
-  const [form, setForm] = useState<RatingInsert>(
-    initial ?? {
+  const [form, setForm] = useState<RatingInsert>(() => {
+    if (initial) {
+      const {
+        id: _id,
+        created_at: _createdAt,
+        updated_at: _updatedAt,
+        host_score: _hostScore,
+        ...rating
+      } = initial;
+      return rating;
+    }
+
+    return {
       course_id: course.id,
       host,
       played_on: null,
       score_design: 7, score_condition: 7, score_challenge: 7, score_scenery: 7,
       score_facilities: 7, score_value: 7, score_hospitality: 7,
       hole_of_day: "", would_return: "Ja", one_word: "", review: "",
-    }
-  );
+    };
+  });
   const [saving, setSaving] = useState(false);
 
   const preview = useMemo(() => computeHostScore(form), [form]);

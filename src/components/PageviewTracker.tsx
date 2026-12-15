@@ -12,7 +12,10 @@ let landed = false;
  */
 export function PageviewTracker() {
   const pathname = useRouterState({
-    select: (s) => (s.statusCode === 404 ? null : s.location.pathname),
+    select: (s) =>
+      s.matches.some((match) => match.status === "notFound" || match._notFound)
+        ? null
+        : s.location.pathname,
   });
 
   useEffect(() => {
