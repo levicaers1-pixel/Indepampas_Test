@@ -23,6 +23,7 @@ export type Database = {
           updated_at: string
           voter_id: string
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           created_at?: string
@@ -61,6 +62,7 @@ export type Database = {
           storage_path: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           course_id: string
@@ -105,7 +107,7 @@ export type Database = {
           country_code: string
           created_at: string
           fee_band: string
-          findings: Json
+          findings: NonNullable<Json>
           greenfee: number
           host_lars: number
           host_levi: number
@@ -124,6 +126,7 @@ export type Database = {
           updated_at: string
           verdict: string
         }
+        ComputedFields: never
         Insert: {
           c_faciliteiten?: number
           c_gastvrijheid?: number
@@ -135,7 +138,7 @@ export type Database = {
           country_code?: string
           created_at?: string
           fee_band: string
-          findings?: Json
+          findings?: NonNullable<Json>
           greenfee: number
           host_lars?: number
           host_levi?: number
@@ -165,7 +168,7 @@ export type Database = {
           country_code?: string
           created_at?: string
           fee_band?: string
-          findings?: Json
+          findings?: NonNullable<Json>
           greenfee?: number
           host_lars?: number
           host_levi?: number
@@ -202,6 +205,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           country?: string
           created_at?: string
@@ -244,6 +248,7 @@ export type Database = {
           updated_at: string
           voter_id: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           course_id: string
@@ -288,6 +293,7 @@ export type Database = {
           topics: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date: string
@@ -337,6 +343,7 @@ export type Database = {
           updated_at: string
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           bio?: string
@@ -387,10 +394,11 @@ export type Database = {
           created_at: string
           embedding: string | null
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           source_id: string
           source_type: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           course_name?: string | null
@@ -398,7 +406,7 @@ export type Database = {
           created_at?: string
           embedding?: string | null
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           source_id: string
           source_type: string
         }
@@ -409,7 +417,7 @@ export type Database = {
           created_at?: string
           embedding?: string | null
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           source_id?: string
           source_type?: string
         }
@@ -421,6 +429,7 @@ export type Database = {
           key: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           hits?: number
           key: string
@@ -454,12 +463,13 @@ export type Database = {
           updated_at: string
           would_return: string | null
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           created_at?: string
           hole_of_day?: string | null
           host: string
-          host_score?: number | null
+          host_score?: never
           id?: string
           one_word?: string | null
           played_on?: string | null
@@ -479,7 +489,7 @@ export type Database = {
           created_at?: string
           hole_of_day?: string | null
           host?: string
-          host_score?: number | null
+          host_score?: never
           id?: string
           one_word?: string | null
           played_on?: string | null
@@ -513,6 +523,7 @@ export type Database = {
           source: string
           views: number
         }
+        ComputedFields: never
         Insert: {
           country: string
           day: string
@@ -537,6 +548,7 @@ export type Database = {
           views: number
           visitors: number
         }
+        ComputedFields: never
         Insert: {
           day: string
           views?: number
@@ -554,6 +566,7 @@ export type Database = {
           day: string
           visitor_hash: string
         }
+        ComputedFields: never
         Insert: {
           day: string
           visitor_hash: string
@@ -575,6 +588,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -605,6 +619,7 @@ export type Database = {
           source: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -628,6 +643,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -648,7 +664,7 @@ export type Database = {
     }
     Functions: {
       admin_site_stats: { Args: { _days?: number }; Returns: Json }
-      admin_vote_stats: { Args: never; Returns: Json }
+      admin_vote_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       cast_community_vote: {
         Args: { _course_id: string; _score: number; _voter_id: string }
         Returns: number
@@ -663,7 +679,7 @@ export type Database = {
         Returns: undefined
       }
       get_dog_status: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           course_id: string
           host_confirmed: boolean
@@ -708,8 +724,14 @@ export type Database = {
           source_type: string
         }[]
       }
-      purge_old_rate_limits: { Args: never; Returns: number }
-      purge_old_site_visitors: { Args: never; Returns: number }
+      purge_old_rate_limits: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      purge_old_site_visitors: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       rate_limit_hit: {
         Args: { _key: string; _max: number; _window_seconds: number }
         Returns: boolean
