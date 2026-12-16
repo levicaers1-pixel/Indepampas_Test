@@ -514,6 +514,68 @@ export type Database = {
           },
         ]
       }
+      season_decisions: {
+        Row: {
+          choice: string
+          due: string | null
+          key: string
+          owner: string | null
+          season: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          choice?: string
+          due?: string | null
+          key: string
+          owner?: string | null
+          season: string
+          updated_at?: string
+        }
+        Update: {
+          choice?: string
+          due?: string | null
+          key?: string
+          owner?: string | null
+          season?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      season_reviews: {
+        Row: {
+          answers: NonNullable<Json>
+          created_at: string
+          host: string
+          id: string
+          season: string
+          submitted_at: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          host: string
+          id?: string
+          season: string
+          submitted_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          host?: string
+          id?: string
+          season?: string
+          submitted_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       site_stats_daily: {
         Row: {
           country: string
@@ -744,6 +806,15 @@ export type Database = {
         Args: { _key: string; _max: number; _window_seconds: number }
         Returns: boolean
       }
+      season_review_status: {
+        Args: { _season: string }
+        Returns: {
+          host: string
+          mine: boolean
+          submitted: boolean
+        }[]
+      }
+      season_review_unlocked: { Args: { _season: string }; Returns: boolean }
       track_pageview: {
         Args: {
           _country: string

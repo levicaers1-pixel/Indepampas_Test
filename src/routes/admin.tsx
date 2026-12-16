@@ -11,6 +11,7 @@ import { fetchSpotifyShowEpisodes } from "@/lib/spotify.functions";
 import { downloadInstagramFrontpage, downloadInstagramFrontpageForCourse } from "@/lib/instagramFrontpage";
 import { CoursePhotosDrawer } from "@/components/admin/CoursePhotosDrawer";
 import { GuestsTab } from "@/components/admin/GuestsTab";
+import { SeasonReviewTab } from "@/components/admin/SeasonReviewTab";
 import { StatsTab } from "@/components/admin/StatsTab";
 import { VisitsTab } from "@/components/admin/VisitsTab";
 
@@ -77,7 +78,7 @@ function AdminPage() {
   const navigate = useNavigate();
   const [user, setUser] = useState<any>(null);
   const [checking, setChecking] = useState(true);
-  const [tab, setTab] = useState<"courses" | "ratings" | "shows" | "sponsors" | "guests" | "stats" | "visits">("courses");
+  const [tab, setTab] = useState<"courses" | "ratings" | "shows" | "sponsors" | "guests" | "stats" | "visits" | "review">("courses");
 
   useEffect(() => {
     let cancelled = false;
@@ -133,22 +134,22 @@ function AdminPage() {
         </div>
       </header>
 
-      <nav className="border-b border-[#2A2A26] px-6 lg:px-10 flex gap-6">
-        {(["courses", "ratings", "shows", "sponsors", "guests", "stats", "visits"] as const).map((t) => (
+      <nav className="border-b border-[#2A2A26] px-6 lg:px-10 flex gap-6 overflow-x-auto">
+        {(["courses", "ratings", "shows", "sponsors", "guests", "stats", "visits", "review"] as const).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`py-3 text-xs tracking-[0.15em] uppercase border-b-2 transition-colors ${
+            className={`shrink-0 py-3 text-xs tracking-[0.15em] uppercase border-b-2 transition-colors ${
               tab === t ? "border-[#BA7517] text-[#E8E4D8]" : "border-transparent text-[#8A8270] hover:text-[#E8E4D8]"
             }`}
           >
-            {t === "courses" ? "Parcours" : t === "ratings" ? "Beoordelingen" : t === "shows" ? "Shows" : t === "sponsors" ? "Sponsors" : t === "guests" ? "Gasten" : t === "stats" ? "Stemmen" : "Bezoek"}
+            {t === "courses" ? "Parcours" : t === "ratings" ? "Beoordelingen" : t === "shows" ? "Shows" : t === "sponsors" ? "Sponsors" : t === "guests" ? "Gasten" : t === "stats" ? "Stemmen" : t === "visits" ? "Bezoek" : "Terugblik"}
           </button>
         ))}
       </nav>
 
       <main className="px-6 lg:px-10 py-8">
-        {tab === "courses" ? <CoursesTab /> : tab === "ratings" ? <RatingsTab /> : tab === "shows" ? <ShowsTab /> : tab === "sponsors" ? <SponsorsTab /> : tab === "guests" ? <GuestsTab /> : tab === "stats" ? <StatsTab /> : <VisitsTab />}
+        {tab === "courses" ? <CoursesTab /> : tab === "ratings" ? <RatingsTab /> : tab === "shows" ? <ShowsTab /> : tab === "sponsors" ? <SponsorsTab /> : tab === "guests" ? <GuestsTab /> : tab === "stats" ? <StatsTab /> : tab === "visits" ? <VisitsTab /> : <SeasonReviewTab />}
       </main>
     </div>
   );
