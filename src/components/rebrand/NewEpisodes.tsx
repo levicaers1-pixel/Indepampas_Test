@@ -70,13 +70,13 @@ export function NewEpisodes() {
             <div key={ep.spotifyId} className="border-b border-[rgba(242,239,230,0.15)]">
               <button
                 onClick={() => setOpenId(isOpen ? null : ep.spotifyId)}
-                className="w-full grid grid-cols-[100px_1fr_auto] gap-6 lg:gap-10 items-start pt-10 pb-4 text-left hover:bg-[var(--rb-surface)] transition-colors -mx-2 px-2 lg:-mx-6 lg:px-6"
+                className="w-full grid grid-cols-1 sm:grid-cols-[100px_1fr_auto] gap-3 sm:gap-6 lg:gap-10 items-start pt-8 sm:pt-10 pb-4 text-left hover:bg-[var(--rb-surface)] transition-colors -mx-2 px-2 lg:-mx-6 lg:px-6"
               >
-                <div>
-                  <p className="font-rb-mono text-[0.7rem] tracking-[0.14em] uppercase text-[var(--rb-muted)] mb-1">
+                <div className="flex items-baseline gap-3 sm:block">
+                  <p className="font-rb-mono text-[0.7rem] tracking-[0.14em] uppercase text-[var(--rb-muted)] sm:mb-1">
                     {ep.season}
                   </p>
-                  <p className="font-rb-serif font-light text-[2.8rem] text-[var(--rb-ink-2)] leading-none">
+                  <p className="font-rb-serif font-light text-[2rem] sm:text-[2.8rem] text-[var(--rb-ink-2)] leading-none">
                     {ep.number?.toLowerCase().includes("special") ? "special" : ep.number}
                   </p>
                 </div>
@@ -98,11 +98,11 @@ export function NewEpisodes() {
                     ))}
                   </div>
                 </div>
-                <div className="flex flex-col items-end gap-1">
+                <div className="flex items-center gap-4 sm:flex-col sm:items-end sm:gap-1">
                   <span className="font-rb-mono text-[0.7rem] tracking-[0.1em] text-[var(--rb-muted)]">{ep.date}</span>
                   <span className="font-rb-mono text-[0.7rem] tracking-[0.1em] text-[var(--rb-lime)]">{ep.duration}</span>
                   <span
-                    className={`mt-3 w-10 h-10 flex items-center justify-center border transition-all ${
+                    className={`ml-auto sm:ml-0 sm:mt-3 w-10 h-10 flex items-center justify-center border transition-all ${
                       isOpen
                         ? "bg-[var(--rb-surface)] text-[var(--rb-ink)] border-[rgba(242,239,230,0.5)]"
                         : "border-[rgba(242,239,230,0.3)] text-[var(--rb-ink)]"
@@ -113,7 +113,7 @@ export function NewEpisodes() {
                 </div>
               </button>
 
-              <p className="pb-8 pl-[calc(100px+1.5rem)] lg:pl-[calc(100px+2.5rem)]">
+              <p className="pb-8 sm:pl-[calc(100px+1.5rem)] lg:pl-[calc(100px+2.5rem)]">
                 <Link
                   to="/afleveringen/$slug"
                   params={{ slug: slugs.get(ep.spotifyId)! }}
@@ -124,7 +124,7 @@ export function NewEpisodes() {
               </p>
 
               {isOpen && (
-                <div className="pb-10 pl-[calc(100px+1.5rem)] lg:pl-[calc(100px+2.5rem)]">
+                <div className="pb-10 sm:pl-[calc(100px+1.5rem)] lg:pl-[calc(100px+2.5rem)]">
                   <SpotifyEmbed uri={ep.spotifyId} type="episode" />
                 </div>
               )}
