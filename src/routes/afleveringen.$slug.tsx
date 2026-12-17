@@ -5,6 +5,7 @@ import { buildEpisodeSlugs, episodeIsoDate, isoDuration } from "@/lib/episodeSlu
 import { formatDescription } from "@/lib/formatDescription";
 import { episodeSeoTitle } from "@/lib/seoTitle";
 import { SITE_URL } from "@/lib/site";
+import { getSpotifyVideo } from "@/lib/spotifyVideo";
 
 type EpisodeLink = { title: string; slug: string };
 
@@ -19,6 +20,8 @@ export const Route = createFileRoute("/afleveringen/$slug")({
     const link = (e: (typeof all)[number]): EpisodeLink => ({ title: e.title, slug: slugs.get(e.spotifyId)! });
     return {
       episode: all[i],
+      // Video episodes are shared with their 16:9 thumbnail instead of the square show art.
+      video: await getSpotifyVideo(all[i].spotifyId),
       slug: params.slug,
       // list is newest first
       newer: i > 0 ? link(all[i - 1]) : null,
@@ -34,6 +37,8 @@ export const Route = createFileRoute("/afleveringen/$slug")({
     const description = text.length > 160 ? `${text.slice(0, 157).replace(/\s+\S*$/, "")}…` : text;
     const published = episodeIsoDate(ep);
     const duration = isoDuration(ep.duration);
+    const video = loaderData.video;
+    const image = video?.thumbnail ?? ep.imageUrl;
     return {
       meta: [
         { title },
@@ -43,10 +48,18 @@ export const Route = createFileRoute("/afleveringen/$slug")({
         { property: "og:url", content: url },
         { property: "og:type", content: "article" },
         ...(published ? [{ property: "article:published_time", content: published }] : []),
-        ...(ep.imageUrl
+        ...(image
           ? [
-              { property: "og:image", content: ep.imageUrl },
-              { name: "twitter:image", content: ep.imageUrl },
+              { property: "og:image", content: image },
+              { name: "twitter:image", content: image },
+            ]
+          : []),
+        ...(video
+          ? [
+              { property: "og:image:width", content: String(video.width) },
+              { property: "og:image:height", content: String(video.height) },
+              { property: "og:image:alt", content: ep.title },
+              { name: "twitter:card", content: "summary_large_image" },
             ]
           : []),
         { name: "twitter:title", content: title },
@@ -66,7 +79,7 @@ export const Route = createFileRoute("/afleveringen/$slug")({
             ...(published && { datePublished: published }),
             ...(duration && { timeRequired: duration }),
             ...(isNumbered(ep.number) && { episodeNumber: Number(ep.number) }),
-            ...(ep.imageUrl && { image: ep.imageUrl }),
+            ...(image && { image }),
             ...(ep.topics.length > 0 && { keywords: ep.topics.join(", ") }),
             sameAs: `https://open.spotify.com/episode/${ep.spotifyId}`,
             partOfSeries: { "@type": "PodcastSeries", name: "PAMPAS", url: `${SITE_URL}/afleveringen` },

@@ -52,7 +52,7 @@ const REPORT_ONLY_CSP = [
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https:",
   "media-src 'self' https:",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://maps.googleapis.com https://maps.gstatic.com data: blob:",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://maps.googleapis.com https://maps.gstatic.com https://open.spotify.com data: blob:",
   "frame-src https://open.spotify.com https://www.instagram.com",
   "worker-src 'self' blob:",
   ...ENFORCED_CSP,

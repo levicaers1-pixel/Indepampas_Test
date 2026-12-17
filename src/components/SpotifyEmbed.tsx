@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { getSpotifyVideo } from "@/lib/spotifyVideo";
 
 type Props = {
   /** Spotify URI like episode/xxxx or show/xxxx */
@@ -9,9 +10,10 @@ type Props = {
 };
 
 export function SpotifyEmbed({ uri, type = "episode", height = 232, title = "Spotify player" }: Props) {
-  const src = `https://open.spotify.com/embed/${type}/${uri}?utm_source=generator&theme=0`;
   const containerRef = useRef<HTMLDivElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
+  /** null until we know which player to show */
+  const [kind, setKind] = useState<"audio" | "video" | null>(type === "episode" ? null : "audio");
 
   useEffect(() => {
     const el = containerRef.current;
@@ -33,22 +35,42 @@ export function SpotifyEmbed({ uri, type = "episode", height = 232, title = "Spo
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!shouldLoad) return;
+    if (type !== "episode") {
+      setKind("audio");
+      return;
+    }
+    let cancelled = false;
+    setKind(null);
+    getSpotifyVideo(uri).then((video) => {
+      if (!cancelled) setKind(video ? "video" : "audio");
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [shouldLoad, type, uri]);
+
+  const isVideo = kind === "video";
+  const src = `https://open.spotify.com/embed/${type}/${uri}${isVideo ? "/video" : ""}?utm_source=generator&theme=0`;
+
   return (
     <div
       ref={containerRef}
       className="rounded-xl overflow-hidden border border-charcoal/10 bg-[var(--rb-surface)] shadow-sm"
-      style={{ minHeight: height }}
+      style={isVideo ? { aspectRatio: "16 / 9" } : { minHeight: height }}
     >
-      {shouldLoad ? (
+      {shouldLoad && kind ? (
         <iframe
           title={title}
           src={src}
           width="100%"
-          height={height}
+          height={isVideo ? "100%" : height}
           frameBorder="0"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          allowFullScreen
           loading="lazy"
-          style={{ display: "block" }}
+          style={{ display: "block", height: isVideo ? "100%" : height }}
         />
       ) : null}
     </div>
