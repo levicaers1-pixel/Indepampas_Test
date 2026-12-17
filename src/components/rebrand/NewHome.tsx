@@ -5,13 +5,11 @@ import { latestEpisode as staticLatestEpisode, type Episode } from "@/data/episo
 import { hosts } from "@/data/hosts";
 import heroPhoto from "@/assets/hero-belgian-course.webp";
 import detailPhoto from "@/assets/golf-detail.webp";
-import { SpotifyEmbed } from "@/components/SpotifyEmbed";
 import { subscribeToBrevo } from "@/lib/brevo.functions";
 import { Honeypot, honeypotValue } from "@/components/Honeypot";
 import { useCombinedScore } from "@/lib/useCourseVotes";
 import { formatDescription } from "@/lib/formatDescription";
 import { buildEpisodeSlugs } from "@/lib/episodeSlug";
-import { ExpandableText } from "@/components/rebrand/ExpandableText";
 import { Marquee } from "@/components/rebrand/Marquee";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -324,26 +322,28 @@ export function NewHome() {
         </div>
       </section>
 
-      {/* NU BELUISTEREN — Spotify player */}
-      <section className="rb-cv mx-auto max-w-[1320px] px-6 py-16 lg:px-14 lg:py-20">
-        <div className="grid items-center gap-10 border border-[var(--rb-rule)] bg-[var(--rb-surface)] p-6 sm:p-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="rb-mono mb-4 text-[var(--rb-lime)]">Nu beluisteren</p>
-            <h2 className="rb-disp mb-6 text-[clamp(1.9rem,3.6vw,2.9rem)]">{latestEpisode.title}</h2>
-            <ExpandableText
-              text={formatDescription(latestEpisode.description)}
-              className="font-rb-sans leading-[1.75] text-[var(--rb-muted)]"
-            />
-            <div className="flex flex-wrap gap-2">
-              {latestEpisode.topics.map((t) => (
-                <span key={t} className="rb-chip !px-2.5 !py-1 !text-[0.62rem]">
-                  {t}
-                </span>
-              ))}
-            </div>
+      {/* VOLG PAMPAS — slim call to action; the newest episode already has its card above */}
+      <section className="rb-cv mx-auto max-w-[1320px] px-6 py-12 lg:px-14 lg:py-16">
+        <div className="flex flex-col items-start justify-between gap-8 border border-[var(--rb-rule)] bg-[var(--rb-surface)] p-6 sm:p-10 lg:flex-row lg:items-center">
+          <div>
+            <p className="rb-mono mb-3 text-[var(--rb-lime)]">Luister mee</p>
+            <h2 className="rb-disp text-[clamp(1.9rem,3.6vw,2.9rem)]">Elke dinsdag een nieuwe aflevering</h2>
+            <p className="mt-4 max-w-xl font-rb-sans leading-[1.75] text-[var(--rb-muted)]">
+              Volg PAMPAS op Spotify en mis er geen enkele meer, of blader door het hele archief.
+            </p>
           </div>
-          <div className="lg:col-span-7">
-            <SpotifyEmbed uri={latestEpisode.spotifyId} type="episode" height={232} />
+          <div className="flex flex-wrap gap-3.5">
+            <a
+              href="https://open.spotify.com/show/37wE4nKPeQNjYLYoMFelLP"
+              target="_blank"
+              rel="noreferrer"
+              className="rb-btn rb-btn-lime"
+            >
+              Volg op Spotify
+            </a>
+            <Link to="/afleveringen" className="rb-btn rb-btn-line">
+              Alle afleveringen
+            </Link>
           </div>
         </div>
       </section>
