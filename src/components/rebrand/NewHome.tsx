@@ -65,7 +65,7 @@ export function NewHome() {
   const [error, setError] = useState<string | null>(null);
   // Episodes and the featured courses are loaded on the server (route loader), so the
   // server-rendered HTML already contains the newest episodes and links to the top courses.
-  const { episodes: siteEpisodes, topCourses, courseCount } = useLoaderData({ from: "/" });
+  const { episodes: siteEpisodes, latestVideo, topCourses, courseCount } = useLoaderData({ from: "/" });
   const getScore = useCombinedScore();
   const subscribe = useServerFn(subscribeToBrevo);
 
@@ -250,21 +250,44 @@ export function NewHome() {
               <Link
                 to="/afleveringen/$slug"
                 params={{ slug: latestSlug }}
-                className="rb-photo group relative flex min-h-[360px] flex-col justify-end border border-[var(--rb-rule)] p-6 no-underline lg:min-h-[460px] lg:p-9"
+                className={
+                  latestVideo
+                    ? "group relative flex flex-col overflow-hidden border border-[var(--rb-rule)] bg-[var(--rb-surface)] no-underline"
+                    : "rb-photo group relative flex min-h-[360px] flex-col justify-end border border-[var(--rb-rule)] p-6 no-underline lg:min-h-[460px] lg:p-9"
+                }
               >
-                <img
-                  src={detailPhoto}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  width={598}
-                  height={336}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-                <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,26,18,0.1)_15%,rgba(12,26,18,0.94)_100%)]" />
-                <span className="relative">
-                  <span className="rb-disp rb-outline-lime block text-[clamp(4.5rem,9vw,7.5rem)]">
+                {latestVideo ? (
+                  // Video episode: its own 16:9 thumbnail, fully visible (it carries its own title text).
+                  <img
+                    src={latestVideo.thumbnail}
+                    alt=""
+                    aria-hidden="true"
+                    decoding="async"
+                    width={latestVideo.width}
+                    height={latestVideo.height}
+                    className="aspect-video w-full object-cover"
+                  />
+                ) : (
+                  <>
+                    <img
+                      src={detailPhoto}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                      width={598}
+                      height={336}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                    <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,26,18,0.1)_15%,rgba(12,26,18,0.94)_100%)]" />
+                  </>
+                )}
+                <span className={latestVideo ? "relative block p-6 lg:p-8" : "relative"}>
+                  <span
+                    className={`rb-disp rb-outline-lime block ${
+                      latestVideo ? "text-[clamp(3rem,6vw,4.5rem)]" : "text-[clamp(4.5rem,9vw,7.5rem)]"
+                    }`}
+                  >
                     {episodeLabel(latestEpisode)}
                   </span>
                   <span className="rb-mono mt-2 block text-[var(--rb-lime)]">

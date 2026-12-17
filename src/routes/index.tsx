@@ -3,6 +3,7 @@ import { NewHome } from "@/components/rebrand/NewHome";
 import heroPhoto from "@/assets/hero-belgian-course.webp";
 import { fetchEpisodes } from "@/data/episodes-db";
 import { fetchCourseCount, fetchTopCourses } from "@/data/home-db";
+import { getSpotifyVideo } from "@/lib/spotifyVideo";
 
 import { SITE_URL } from "@/lib/site";
 const HOME_DESCRIPTION =
@@ -10,12 +11,16 @@ const HOME_DESCRIPTION =
 
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const [episodes, topCourses, courseCount] = await Promise.all([
-      fetchEpisodes(),
+    const [{ episodes, latestVideo }, topCourses, courseCount] = await Promise.all([
+      // Video episodes show their 16:9 thumbnail on the latest-episode card.
+      fetchEpisodes().then(async (episodes) => ({
+        episodes,
+        latestVideo: episodes[0] ? await getSpotifyVideo(episodes[0].spotifyId, 1500) : null,
+      })),
       fetchTopCourses(),
       fetchCourseCount().catch(() => null),
     ]);
-    return { episodes, topCourses, courseCount };
+    return { episodes, latestVideo, topCourses, courseCount };
   },
   head: () => ({
     meta: [
