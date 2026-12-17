@@ -6,6 +6,7 @@ import { formatDescription } from "@/lib/formatDescription";
 import { episodeSeoTitle } from "@/lib/seoTitle";
 import { SITE_URL } from "@/lib/site";
 import { getSpotifyVideo } from "@/lib/spotifyVideo";
+import { EPISODE_OG } from "@/data/og-episodes.generated";
 
 type EpisodeLink = { title: string; slug: string };
 
@@ -38,7 +39,11 @@ export const Route = createFileRoute("/afleveringen/$slug")({
     const published = episodeIsoDate(ep);
     const duration = isoDuration(ep.duration);
     const video = loaderData.video;
-    const image = video?.thumbnail ?? ep.imageUrl;
+    // Share image: the video thumbnail, else the generated card (scripts/generate-episode-og.mjs),
+    // else the Spotify cover. The version in the URL busts social-network caches.
+    const cardVersion = EPISODE_OG[loaderData.slug];
+    const card = !video && cardVersion ? `${SITE_URL}/og/episodes/${loaderData.slug}.png?v=${cardVersion}` : undefined;
+    const image = video?.thumbnail ?? card ?? ep.imageUrl;
     return {
       meta: [
         { title },
@@ -54,10 +59,10 @@ export const Route = createFileRoute("/afleveringen/$slug")({
               { name: "twitter:image", content: image },
             ]
           : []),
-        ...(video
+        ...(video || card
           ? [
-              { property: "og:image:width", content: String(video.width) },
-              { property: "og:image:height", content: String(video.height) },
+              { property: "og:image:width", content: String(video?.width ?? 1200) },
+              { property: "og:image:height", content: String(video?.height ?? 630) },
               { property: "og:image:alt", content: ep.title },
               { name: "twitter:card", content: "summary_large_image" },
             ]

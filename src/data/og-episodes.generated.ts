@@ -1,0 +1,27 @@
+// Automatisch gemaakt door scripts/generate-episode-og.mjs. Niet met de hand aanpassen.
+/** aflevering-slug -> versie van de deelafbeelding in public/og/episodes/ */
+export const EPISODE_OG: Record<string, string> = {
+  "01-tea-olive-mcilroy-heer-en-meester-de-roll-back-een-goed-idee": "b2c21b70",
+  "02-pink-dogwood-belgische-top-op-de-interclubs-europa-boven-in-rbc": "0ffd117a",
+  "03-flowering-peach-liv-op-instorten-efficient-scoren-what-about-eds": "d911bebe",
+  "04-flowering-crab-apple-soudal-uit-de-doeken-liv-breakdown-millenium": "1c8a695d",
+  "05-magnolia-pga-championship-preview-reitan-wint-en-golf-tech-diepte": "ba44b9aa",
+  "06-juniper-aaron-rai-shocks-aronimink-arthur-estas-over-zijn-soudal": "966f1c7c",
+  "07-pampas-nico-s-final-dance-het-afscheid-van-the-belgian-bomber": "32920085",
+  "08-yellow-jasmine-golfreizen-van-herkenbosch-tot-belek-henley-s-jeep": "808e435d",
+  "09-carolina-cherry-anthony-de-schutter-van-siu-naar-soudal-en-de-weg": "73da3049",
+  "10-camellia-scottie-scheffler-wint-fedex-cup-good-good-golf-schandaal": "efc23256",
+  "11-white-dogwood-manon-de-roey-lpga-kaart-3-let-titels-en-de-solheim": "1d4ddf3c",
+  "12-golden-bell-solheim-drama-lowry-rolt-iedereen-op-en-ulenaers-maakt": "ae1c6290",
+  "13-azalea-mentale-kracht-met-eagle-mind-coach-william-devondel": "376395b9",
+  "14-chinese-fir-alan-de-bondt-over-de-golfclub-van-de-toekomst": "e97dcbf0",
+  "15-firethorn-piet-vandenbussche-en-de-kunst-van-de-golfbaan": "d7e1ca3e",
+  "16-redbud-van-the-open-naar-voorzitter-pga-of-belgium-didier-de-vooght": "7eb39236",
+  "17-nandina-het-leven-naast-een-tourspeler-met-joke-de-coninck": "ccc41d35",
+  "18-holly-van-hazeltine-naar-liv-en-terug-met-thomas-pieters": "f3262da9",
+  "bonus-soudal-special-birdies-bogeys-en-belgische-dromen-ft-andrew": "2f5c10b7",
+  "halfway-house-terugblikken-bijtanken-en-vooruitkijken": "a1918868",
+  "soudal-special-interview-met-andrew-snoddy-tournament-director-dp": "4355a9cc",
+  "the-open-special-met-julielikesgolf-dechambeau-zorgt-voor-ophef-en": "e9ecf97e",
+  "us-open-special-wyndham-clark-wint-us-open-op-shinnecock-niels-pakt": "af25fa68",
+};
